@@ -1,16 +1,29 @@
-# habit_tracker_app
+# My Habit Tracker App
 
-A new Flutter project.
+Hey there! This is a project I’ve been working on to help me (and hopefully others) actually stick to daily routines. Building habits is hard, so I wanted to create something simple and clean that just works.
 
-## Getting Started
+### Why I built this
+I realized I kept forgetting the small things—drinking enough water, reading a few pages, or even just stretching. I wanted an app that didn't feel like a chore to use, so I built this with Flutter.
 
-This project is a starting point for a Flutter application.
+### What it does right now
+* **Daily Check-ins:** You can see your habits and mark them off as you go.
+* **Persistent Memory:** It saves your progress so you don't lose your data when you close the app.
+* **Clean Design:** No ads, no noise—just your habits.
 
-A few resources to get you started if this is your first Flutter project:
+### How to get it running
+If you want to try this out on your own machine, here’s the quick start:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+1. **Grab the code:**
+   `git clone https://github.com/LITHIKAN/habit_tracker_app.git`
+2. **Get the tools ready:**
+   Make sure you have Flutter installed, then run `flutter pub get` in the folder.
+3. **Launch it:**
+   Plug in your phone and run `flutter run`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Tech I used
+* **Flutter & Dart:** For the app's "brain" and beauty.
+* **Git:** To keep my code safe and tracked.
+* **A lot of coffee:** Essential for debugging!
+
+---
+*Feel free to reach out if you have ideas on how to make this better. I'm always learning!*

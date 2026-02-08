@@ -1,0 +1,38 @@
+import 'dart:io';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:path_provider/path_provider.dart';
+import 'dart:developer' as dev;
+
+class PersistenceService {
+  static const int currentSchemaVersion = 4; 
+  static const String metaBox = 'app_metadata';
+
+  static Future<void> init() async {
+    final box = await Hive.openBox(metaBox);
+    int oldVersion = box.get('version', defaultValue: 1);
+
+    if (oldVersion < currentSchemaVersion) {
+      await _migrate(oldVersion);
+      await box.put('version', currentSchemaVersion);
+    }
+  }
+
+  static Future<void> _migrate(int oldVersion) async {
+    dev.log("🛠 Migrating database from v$oldVersion to v$currentSchemaVersion");
+    // Migration logic would go here (e.g., converting DateTime objects to Strings)
+  }
+
+  static Future<File> createBackup() async {
+    final directory = await getApplicationDocumentsDirectory();
+    final file = File('${directory.path}/strive_backup_${DateTime.now().millisecondsSinceEpoch}.json');
+    
+    final habitBox = Hive.box<Habit>('habitBox_v3');
+    final data = habitBox.values.map((h) => {
+      'id': h.id,
+      'title': h.title,
+      'dates': h.completedDates,
+    }).toList();
+
+    return await file.writeAsString(data.toString());
+  }
+}
